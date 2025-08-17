@@ -1,0 +1,11 @@
+services:
+  - type: worker
+    name: flight-price-notifier
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start_loop.sh
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: CHECK_INTERVAL_SECONDS
+        value: "7200"  # cada 2 horas
